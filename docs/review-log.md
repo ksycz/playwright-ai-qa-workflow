@@ -18,6 +18,8 @@ Newest entry last. Log a correction in the same commit as the change.
 
 ## Entries
 
+Note: on 2026-12-11 REQ-1.2 and REQ-3.1 were split so that each ID holds one rule. Entries before that date use the old IDs: what happens to a refused age (the kept text, no visitor added, the two messages) is now REQ-1.6, and the total is now REQ-3.5.
+
 ### 2026-11-10: empty field at 10 tickets asserted without a rule
 
 - **Stage:** plan

@@ -3,8 +3,8 @@
 
 import { expect, test } from '@playwright/test';
 
-test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.5 message lifetime)', () => {
-  test('[REQ-1.2] risk 2: age 121 (just above the upper boundary) is rejected', async ({
+test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.6 refusal, REQ-1.5 message lifetime)', () => {
+  test('[REQ-1.2][REQ-1.6] risk 2: age 121 (just above the upper boundary) is rejected', async ({
     page,
   }) => {
     // 1. Open the page, enter 121, click add-visitor-button.

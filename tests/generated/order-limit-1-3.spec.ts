@@ -3,8 +3,8 @@
 
 import { expect, test } from '@playwright/test';
 
-test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.5 message lifetime)', () => {
-  test('[REQ-1.3][REQ-1.2] risk 2: at 10 tickets a non-numeric age shows the invalid-age message, not the limit message', async ({
+test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.6 refusal, REQ-1.5 message lifetime)', () => {
+  test('[REQ-1.3][REQ-1.6] risk 2: at 10 tickets a non-numeric age shows the invalid-age message, not the limit message', async ({
     page,
   }) => {
     await page.goto('/');

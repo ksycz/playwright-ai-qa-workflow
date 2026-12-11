@@ -3,8 +3,8 @@
 
 import { expect, test } from '@playwright/test';
 
-test.describe('Risk 1 - Wrong price or total: rounding, format and sum (REQ-3.1)', () => {
-  test('[REQ-3.1][REQ-2.5] risk 1: two children in an 8-ticket order each show €8.51 and add up to €17.02', async ({
+test.describe('Risk 1 - Wrong price or total: rounding, format and sum (REQ-3.1, REQ-3.5)', () => {
+  test('[REQ-3.1][REQ-3.5][REQ-2.5] risk 1: two children in an 8-ticket order each show €8.51 and add up to €17.02', async ({
     page,
   }) => {
     // 1. Open the page. Add two visitors of age 12, then six visitors of age 30 (eight tickets).

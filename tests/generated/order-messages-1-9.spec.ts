@@ -3,7 +3,7 @@
 
 import { expect, test } from '@playwright/test';
 
-test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.5 message lifetime)', () => {
+test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.6 refusal, REQ-1.5 message lifetime)', () => {
   test('[REQ-1.5][REQ-1.3] risk 2: the limit message disappears after a visitor is removed', async ({
     page,
   }) => {

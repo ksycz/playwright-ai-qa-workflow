@@ -10,9 +10,10 @@ to be got wrong. Boundaries (ages, 8 and 10 tickets, rounding) are the most
 likely place for a defect, so they are tested first inside each risk.
 
 1. **A wrong price or total.** The visitor pays the wrong amount. REQ-2.1 to
-   2.5 (categories, discounts, thresholds), REQ-3.1 (rounding, sum, format).
+   2.5 (categories, discounts, thresholds), REQ-3.1 (rounding, format) and
+   REQ-3.5 (sum).
 2. **Input wrongly accepted or refused.** A bad age gets in, a good one is
-   turned away, or an 11th visitor is added. REQ-1.2, REQ-1.3, REQ-1.5.
+   turned away, or an 11th visitor is added. REQ-1.2, REQ-1.3, REQ-1.5, REQ-1.6.
 3. **The screen is out of step with the order.** Adding, removing and the empty
    order show the wrong lines or total. REQ-1.1, REQ-1.4, REQ-3.2 to 3.4.
 4. **Display and accessibility.** Wrong labels or focus with correct numbers.
