@@ -2,7 +2,7 @@
 
 ## Application Overview
 
-Scope: REQ-3.1 to REQ-3.4 of the ticket price calculator (http://localhost:5173): price format, rounding and total, the empty order, line items and free tickets. Source of truth is requirements/total.md. Ordered by docs/test-strategy.md section 1: risk 1 (wrong price or total: REQ-3.1) first, then risk 3 (screen out of step with the order: REQ-3.2, 3.3, 3.4). Boundaries first inside each risk (the rounding edge, then the empty order). Every scenario starts from a fresh page at `/` and is independent. Locators: age-input, add-visitor-button, visitor-row, category-label, ticket-price, order-total, empty-order, remove-visitor-button (or roles). No fixed waits. Expected values are worked out from the requirements (adult 18.90, child 9.45, senior 13.23; with 8 or more tickets x 0.9, rounded half up per ticket: 17.01, 8.51, 11.91), never copied from the screen.
+Scope: REQ-3.1 to REQ-3.5 of the ticket price calculator (http://localhost:5173): price format, rounding and total, the empty order, line items and free tickets. Source of truth is requirements/total.md. Ordered by docs/test-strategy.md section 1: risk 1 (wrong price or total: REQ-3.1, 3.5) first, then risk 3 (screen out of step with the order: REQ-3.2, 3.3, 3.4). Boundaries first inside each risk (the rounding edge, then the empty order). Every scenario starts from a fresh page at `/` and is independent. Locators: age-input, add-visitor-button, visitor-row, category-label, ticket-price, order-total, empty-order, remove-visitor-button (or roles). No fixed waits. Expected values are worked out from the requirements (adult 18.90, child 9.45, senior 13.23; with 8 or more tickets x 0.9, rounded half up per ticket: 17.01, 8.51, 11.91), never copied from the screen.
 
 Covered at Vitest level (not repeated in the browser): half-up rounding of single prices as a function (for example 8.505 -> 8.51, 11.907 -> 11.91, and exact values such as 9.45 and 13.23 unchanged), the money format function (euro sign first, no space, dot, exactly two decimals), and the total as a sum of already-rounded prices. The browser shows the format once per price and the rounding and sum once, below.
 
@@ -10,11 +10,11 @@ Seed file: tests/seed.spec.ts.
 
 ## Test Scenarios
 
-### 1. Risk 1 - Wrong price or total: rounding, format and sum (REQ-3.1)
+### 1. Risk 1 - Wrong price or total: rounding, format and sum (REQ-3.1, REQ-3.5)
 
 **Seed:** `tests/seed.spec.ts`
 
-#### 1.1. [REQ-3.1][REQ-2.5] risk 1: two children in an 8-ticket order each show €8.51 and add up to €17.02
+#### 1.1. [REQ-3.1][REQ-3.5][REQ-2.5] risk 1: two children in an 8-ticket order each show €8.51 and add up to €17.02
 
 **File:** `tests/generated/total-rounding.spec.ts`
 
@@ -71,7 +71,7 @@ Seed file: tests/seed.spec.ts.
 
 No scenario is written for these; the requirement is silent or vague. App behaviour is given as information only.
 
-1. REQ-3.1: Must the total line carry the 'Total: ' prefix? REQ-3.4 shows 'Total: €0.00'; REQ-3.1 only specifies the amount format. The plan asserts the REQ-3.4 form for every total. Please confirm it applies to all totals. Answered in PR #21: REQ-3.1 now says every total is shown as 'Total: ' followed by the amount.
+1. REQ-3.1: Must the total line carry the 'Total: ' prefix? REQ-3.4 shows 'Total: €0.00'; REQ-3.1 only specifies the amount format. The plan asserts the REQ-3.4 form for every total. Please confirm it applies to all totals. Answered in PR #21: REQ-3.1 now says every total is shown as 'Total: ' followed by the amount. Since REQ-3.1 was split, that sentence is in REQ-3.5.
 2. REQ-3.2: absent or hidden. Answered on issue #4: absent, not in the page.
 3. REQ-3.3: In what order must the line items appear? Observed: order added, with new visitors at the end. Not asserted.
 4. REQ-3.4: 'Free' only as category label. Answered on issue #4: confirmed, the remove button name has no category.
@@ -88,7 +88,8 @@ None. In exploration the displayed rounding (€8.51, €11.91), the sum of roun
 
 ### 5. Coverage list (REQ id to scenarios)
 
-- REQ-3.1: two children at 8 tickets (€8.51, €17.02 pair); rounding function and format function at Vitest. Question 1 open.
+- REQ-3.1: two children at 8 tickets each show €8.51; rounding function and format function at Vitest.
+- REQ-3.5: the same scenario: the two children add up to €17.02 and the total is 'Total: €119.08'; the sum of rounded prices at Vitest. Question 1 open.
 - REQ-3.2: empty order shows message and no total element (also checked after the last removal in the order plan).
 - REQ-3.3: two visitors of the same age are two lines. Question 3 open.
 - REQ-3.4: free-only order is not empty with €0.00 total; free ticket shows €0.00 and Free only as label.
