@@ -70,7 +70,7 @@ describe('pricing', () => {
 
 // Cases derived from requirements/ by the derive-test-data skill (docs/reviews/m2-derive-test-data.md).
 // Titles start with the requirement id (docs/conventions.md).
-describe('requirements: age input (REQ-1.2)', () => {
+describe('requirements: age input (REQ-1.2, REQ-1.6)', () => {
   const invalid = { error: 'Age must be a whole number from 0 to 120' };
 
   it('[REQ-1.2] accepts leading zeros and reads the number', () => {
@@ -89,7 +89,7 @@ describe('requirements: age input (REQ-1.2)', () => {
     expect(parseAge('5 ')).toEqual({ age: 5 });
   });
 
-  it('[REQ-1.2] treats a field with only spaces as empty', () => {
+  it('[REQ-1.6] treats a field with only spaces as empty', () => {
     expect(parseAge('   ')).toEqual({ error: 'Enter an age' });
   });
 
@@ -114,7 +114,7 @@ describe('requirements: ticket limit (REQ-1.3)', () => {
   });
 });
 
-describe('requirements: group discount and totals (REQ-2.5, REQ-3.1, REQ-1.4)', () => {
+describe('requirements: group discount and totals (REQ-2.5, REQ-3.1, REQ-3.5, REQ-1.4)', () => {
   const adults = (n: number) => Array<number>(n).fill(30);
 
   it('[REQ-2.5] counts a free ticket toward the 8 tickets', () => {
@@ -139,7 +139,7 @@ describe('requirements: group discount and totals (REQ-2.5, REQ-3.1, REQ-1.4)', 
     expect(quote(adults(10)).totalCents).toBe(10 * 1701);
   });
 
-  it('[REQ-3.1] adds up the rounded ticket prices, not the unrounded ones', () => {
+  it('[REQ-3.1][REQ-3.5] adds up the rounded ticket prices, not the unrounded ones', () => {
     // Two children at 8 tickets: 8.505 each rounds to 8.51, so the pair is 17.02 (not 17.01).
     const q = quote([12, 12, ...adults(6)]);
     expect(q.lines[0]?.cents).toBe(851);

@@ -3,8 +3,8 @@
 
 import { expect, test } from '@playwright/test';
 
-test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.5 message lifetime)', () => {
-  test('[REQ-1.5][REQ-1.2] risk 2: a refusal message disappears after the next successful add', async ({
+test.describe('Risk 2 - Input wrongly accepted or refused (REQ-1.3 limit, REQ-1.2 validation, REQ-1.6 refusal, REQ-1.5 message lifetime)', () => {
+  test('[REQ-1.5][REQ-1.6] risk 2: a refusal message disappears after the next successful add', async ({
     page,
   }) => {
     await page.goto('/');
