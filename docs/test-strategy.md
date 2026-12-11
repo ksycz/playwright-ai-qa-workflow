@@ -61,6 +61,8 @@ Whitespace other than the space character and non-ASCII digits: not specified, n
   gap with a reason.
 - Each planted bug is caught by at least one Playwright test, by name. (Vitest
   runs without the bug flag, so it does not count here.)
-- Every line and branch of `pricing.ts` is covered, or the gap is explained.
+- The coverage report of `pricing.ts` has been read, and each line or branch
+  it shows as not run is either tested or explained. The percentage itself is
+  not a goal.
 - Every correction of AI output is in the review log.
 - CI is green: lint, unit tests and end-to-end tests.
