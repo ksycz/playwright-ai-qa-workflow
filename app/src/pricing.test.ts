@@ -79,7 +79,7 @@ describe('requirements: age input (REQ-1.2, REQ-1.6)', () => {
     expect(parseAge('0120')).toEqual({ age: 120 });
   });
 
-  it('[REQ-1.2] rejects a zero-padded number above 120', () => {
+  it('[REQ-1.2][REQ-1.6] rejects a zero-padded number above 120', () => {
     expect(parseAge('0121')).toEqual(invalid);
   });
 
@@ -93,12 +93,12 @@ describe('requirements: age input (REQ-1.2, REQ-1.6)', () => {
     expect(parseAge('   ')).toEqual({ error: 'Enter an age' });
   });
 
-  it('[REQ-1.2] rejects anything that is not only digits', () => {
+  it('[REQ-1.2][REQ-1.6] rejects anything that is not only digits', () => {
     for (const bad of ['5.0', '+5', '-5', '1e1', '12a', '3 0', 'abc', '1000'])
       expect(parseAge(bad)).toEqual(invalid);
   });
 
-  it('[REQ-1.2] accepts the values next to the edges 0 and 120', () => {
+  it('[REQ-1.2][REQ-1.6] accepts the values next to the edges 0 and 120', () => {
     expect(parseAge('1')).toEqual({ age: 1 });
     expect(parseAge('119')).toEqual({ age: 119 });
     expect(parseAge('-1')).toEqual(invalid);
