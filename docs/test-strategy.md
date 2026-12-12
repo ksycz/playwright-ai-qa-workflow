@@ -41,9 +41,9 @@ likely place for a defect, so they are tested first inside each risk.
   A test never guesses the rule.
 - A failing test is never skipped or loosened. `retries` stays at 0, so a
   flaky test stays visible and gets diagnosed.
-- A bug found by a test is filed with the bug report form. An agent may propose
-  its severity; a person confirms it at triage. Scale and rules:
-  `docs/bug-triage.md`.
+- A bug found by a test is reported with the fields of the bug report form.
+  An agent may propose its severity; a person confirms it at triage. Scale
+  and rules: `docs/bug-triage.md`.
 
 ## 4. Test data
 

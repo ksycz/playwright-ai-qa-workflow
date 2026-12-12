@@ -57,7 +57,7 @@ product owner (PO); I play QA. The AI drafts, and a human decides at every step.
    title carries its REQ id. I review each one like a pull request: does it
    check the requirement, or just repeat what the screen shows?
 6. **Bugs.** Planted bugs prove the tests catch real defects. Each caught bug
-   gets a bug report issue, filed with the
+   gets a bug report issue that follows the
    [bug report form](.github/ISSUE_TEMPLATE/bug.yml): steps to reproduce,
    expected and actual result, the failing test, and a proposed severity
    (S1 to S4). A person confirms the severity at triage, and the lead or
@@ -125,7 +125,8 @@ unit tests are not affected.
 | `specs/` | Test plans written by the planner agent |
 | `scripts/` | The traceability report script and its unit tests |
 | `.github/workflows/` | CI: lint, build, unit tests with coverage, end-to-end tests, traceability report |
-| `docs/` | Test strategy, conventions, review log, agent prompts, saved review outputs (`docs/reviews/`) and the skills index |
+| `.github/ISSUE_TEMPLATE/` | The bug report form |
+| `docs/` | Test strategy, conventions, review log, bug triage scale, agent prompts, saved review outputs (`docs/reviews/`) and the skills index |
 | `CLAUDE.md` | Rules for Claude Code in this repo |
 | `.claude/` | The Playwright agents, QE skills and settings |
 | `.mcp.json` | The Playwright test server the agents use |

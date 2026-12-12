@@ -21,7 +21,7 @@ a wrong price or total is worse than a wrong screen with the right numbers.
 | **S1 Critical** | No visitor can get a correct order, or every order is priced wrong. No workaround. | The page does not load. The adult price is wrong for every ticket (REQ-2.1). No total is shown for any order (REQ-3.5). |
 | **S2 Major** | A wrong price or total in one case, or an age wrongly accepted or refused, with no error shown. | The planted bugs: `group-from-9`, no group discount at exactly 8 tickets (REQ-2.5); `child-free-6`, a 6-year-old goes free (REQ-2.2, REQ-2.3); `senior-over-65`, a 65-year-old pays full price (REQ-2.4). An 11th visitor is added (REQ-1.3). Age 121 is accepted (REQ-1.2). |
 | **S3 Moderate** | The screen is out of step with the order, but the prices and total are right, or the visitor can work around it. | A refusal message stays after the next visitor is added (REQ-1.5). The typed text is lost after a refused age (REQ-1.6). An empty order shows no "Add visitors to see a price" message (REQ-3.2). |
-| **S4 Minor** | Display, wording or accessibility, with the right numbers and the order still usable. | A wrong category label, such as "Adult" for a child whose price is right (REQ-2.3). Focus does not return to the age field after adding. |
+| **S4 Minor** | Display, wording or accessibility, with the right numbers and the order still usable. | A wrong category label, such as "Adult" for a child whose price is right (REQ-2.3). The total shows the right amount without "Total: " in front (REQ-3.5). |
 
 When a bug fits two rows, take the higher one. A planted bug is rated as if it
 had shipped, so its report shows how a real bug would be handled.
@@ -36,7 +36,8 @@ had shipped, so its report shows how a real bug would be handled.
 | **P4** | When there is time, or not at all (the issue says why). |
 
 Severity guides priority but does not set it. An S2 in a rare case can be P3,
-and an S4 on the first screen a visitor sees can be P2.
+and an S4 that every visitor sees, such as a wrong label on every adult
+ticket, can be P2.
 
 ## Who sets what
 
