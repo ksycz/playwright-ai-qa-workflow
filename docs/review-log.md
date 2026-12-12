@@ -185,8 +185,8 @@ Note: on 2026-12-11 REQ-1.2 and REQ-3.1 were split so that each ID holds one rul
 
 ### 2026-11-17: checks added beyond the plan, now in the plan
 
-- **AI output:** `order-messages-1-13` checks the exact invalid-age message where the plan said only "shown", and `-1-14` checks the limit message before typing where the plan had no check. Claude Code asked the generator for both, and the comment in 1-14 said the generator added it.
 - **Stage:** generated test
+- **AI output:** `order-messages-1-13` checks the exact invalid-age message where the plan said only "shown", and `-1-14` checks the limit message before typing where the plan had no check. Claude Code asked the generator for both, and the comment in 1-14 said the generator added it.
 - **Correction:** Both checks are kept and now written in the plan for 1.13 and 1.14. The comment in 1-14 now gives the reason instead of a wrong source. The extra instructions given to the generator are listed in `docs/prompts.md`.
 - **Why:** The plan must say what the tests check, and the record must say who asked for what. Review finding 3.
 - **Kind:** other

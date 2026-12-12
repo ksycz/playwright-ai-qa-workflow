@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        One bug per report. Pick the severity from the scale in [docs/bug-triage.md](https://github.com/ksycz/playwright-ai-qa-workflow/blob/main/docs/bug-triage.md). It stays a proposal until a person confirms it at triage. Do not set a priority: the lead or product owner sets it at triage.
+        One bug per report. Pick the severity from the scale in [docs/bug-triage.md](https://github.com/ksycz/playwright-ai-qa-workflow/blob/main/docs/bug-triage.md). It stays a proposal until a person confirms it at triage. Do not set a priority: the repo owner sets it at triage.
   - type: textarea
     id: summary
     attributes:

@@ -9,7 +9,15 @@ Severity and priority are two different questions:
 - **Severity** is how much harm the bug does to a visitor. It follows from the
   bug itself, so the reporter can propose it.
 - **Priority** is how soon it gets fixed. It depends on the plan and on what
-  else is open, so the lead or product owner sets it at triage.
+  else is open, so the repo owner sets it at triage.
+
+The ISTQB glossary defines
+[severity](https://glossary.istqb.org/en_US/term/severity) as "The degree of
+impact that a defect has on the development, testing or operation of a
+component or system." and
+[priority](https://glossary.istqb.org/en_US/term/priority) as "The level of
+importance assigned to a task according to specific criteria." The scales
+below are this repo's own.
 
 ## Severity
 
@@ -44,7 +52,10 @@ ticket, can be P2.
 | Field | Proposed by | Confirmed or set by | When |
 | --- | --- | --- | --- |
 | Severity | The reporter, in the form | A person, at triage | Before the bug is worked on |
-| Priority | Nobody | The lead or product owner | At triage |
+| Priority | Nobody | The repo owner, a person | At triage |
+
+**Priority is always set by a person, the repo owner, never by an agent**,
+even where Claude plays the product owner.
 
 **An AI agent's severity is only a proposal.** A bug filed by an agent keeps
 the `needs-triage` label until a person has confirmed or changed its
@@ -67,7 +78,7 @@ A person reads each issue with the `needs-triage` label, then:
 1. Checks the steps reproduce the bug and the expected result matches the
    requirement.
 2. Confirms or changes the severity, using the scale above.
-3. Asks the lead or product owner for the priority, or sets it if that is
-   their role.
+3. Sets the priority, if they are the repo owner, or asks the repo owner
+   to set it.
 4. Records the result as described in [`review-log.md`](review-log.md), under
    "Triage confirmation", and removes the `needs-triage` label.

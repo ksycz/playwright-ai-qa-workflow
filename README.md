@@ -60,8 +60,8 @@ product owner (PO); I play QA. The AI drafts, and a human decides at every step.
    gets a bug report issue that follows the
    [bug report form](.github/ISSUE_TEMPLATE/bug.yml): steps to reproduce,
    expected and actual result, the failing test, and a proposed severity
-   (S1 to S4). A person confirms the severity at triage, and the lead or
-   product owner sets the priority (P1 to P4), using the scale in
+   (S1 to S4). A person confirms the severity at triage, and I, the repo
+   owner, set the priority (P1 to P4), never an agent, using the scale in
    [`docs/bug-triage.md`](docs/bug-triage.md). A real bug is reported, never
    "healed".
 7. **Healing.** When the UI changes on purpose (a renamed button), the healer

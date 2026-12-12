@@ -29,6 +29,13 @@ stand-in to test against.
 Every correction a human makes to AI output gets an entry in
 `docs/review-log.md`, in the format at the top of that file.
 
+## Bug reports
+
+File a bug with the headings and labels of `.github/ISSUE_TEMPLATE/bug.yml`
+(`--label bug --label needs-triage`), set "Filed by: AI agent", and propose a
+severity only. Never set a priority: the repo owner does. Scale and rules:
+`docs/bug-triage.md`.
+
 ## Planted bugs (added in Milestone 4)
 
 Known defects are switched on with `PLANTED_BUG=<name>` (forwarded to the app
