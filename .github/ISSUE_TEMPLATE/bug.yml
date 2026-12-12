@@ -1,0 +1,85 @@
+# Bug report form. The severity scale and the triage rules are in docs/bug-triage.md.
+# There is no priority field on purpose: priority is set at triage, not by the reporter.
+name: Bug report
+description: Report a defect in the ticket price calculator. Severity is proposed here and confirmed at triage.
+title: 'Bug: '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One bug per report. Pick the severity from the scale in [docs/bug-triage.md](https://github.com/ksycz/playwright-ai-qa-workflow/blob/main/docs/bug-triage.md). It stays a proposal until a person confirms it at triage. Do not set a priority: the lead or product owner sets it at triage.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong, in one or two sentences, and the requirement it breaks (REQ id).
+      placeholder: An order of exactly 8 tickets gets no group discount (REQ-2.5).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps from a fresh page, with the exact ages you entered.
+      placeholder: |
+        1. npm run dev
+        2. Open http://localhost:5173
+        3. Add 8 visitors, each aged 30
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the requirement says should happen, with exact prices, messages and total.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happens instead, with exact prices, messages and total.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and version
+      description: The app has no releases, so give the commit and how you ran it.
+      value: |
+        - Commit SHA:
+        - PLANTED_BUG (or none):
+        - Browser and version:
+        - Node version:
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The failing test titles, and a trace (`npx playwright show-trace`), screenshot or log. Drag files in to attach them.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Proposed severity
+      description: How much harm the bug does, from docs/bug-triage.md. A person confirms it at triage.
+      options:
+        - S1 Critical
+        - S2 Major
+        - S3 Moderate
+        - S4 Minor
+    validations:
+      required: true
+  - type: dropdown
+    id: filed-by
+    attributes:
+      label: Filed by
+      description: Who wrote this report. A report by an AI agent needs a person to confirm its severity at triage.
+      options:
+        - Person
+        - AI agent
+    validations:
+      required: true

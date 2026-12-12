@@ -57,8 +57,13 @@ product owner (PO); I play QA. The AI drafts, and a human decides at every step.
    title carries its REQ id. I review each one like a pull request: does it
    check the requirement, or just repeat what the screen shows?
 6. **Bugs.** Planted bugs prove the tests catch real defects. Each caught bug
-   gets a bug report issue: steps to reproduce, expected and actual result,
-   severity, and the failing test. A real bug is reported, never "healed".
+   gets a bug report issue, filed with the
+   [bug report form](.github/ISSUE_TEMPLATE/bug.yml): steps to reproduce,
+   expected and actual result, the failing test, and a proposed severity
+   (S1 to S4). A person confirms the severity at triage, and the lead or
+   product owner sets the priority (P1 to P4), using the scale in
+   [`docs/bug-triage.md`](docs/bug-triage.md). A real bug is reported, never
+   "healed".
 7. **Healing.** When the UI changes on purpose (a renamed button), the healer
    agent repairs the tests, and I check it changed only the locator.
 8. **Sign-off.** A traceability report in CI maps every requirement to the

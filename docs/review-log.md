@@ -16,6 +16,24 @@ Newest entry last. Log a correction in the same commit as the change.
 - **Kind:** missing case | wrong assertion | guessed rule | weak locator | other
 ```
 
+## Triage confirmation
+
+A bug's severity is a proposal until a person confirms it at triage (scale and
+rules in [`bug-triage.md`](bug-triage.md)). The person records it on the issue:
+
+1. A comment in this form:
+
+   ```
+   Triage: severity S2 (confirmed | changed from S1), priority P2.
+   Confirmed by @<login> on YYYY-MM-DD. Reason: <one line>.
+   ```
+
+2. The `needs-triage` label is removed.
+
+The issue comment is the record. When the bug was filed by an AI agent and the
+person changes its proposed severity, that is a correction of AI output, so it
+also gets an entry here with **Stage:** report and a link to the issue.
+
 ## Entries
 
 Note: on 2026-12-11 REQ-1.2 and REQ-3.1 were split so that each ID holds one rule. Entries before that date use the old IDs: what happens to a refused age (the kept text, no visitor added, the two messages) is now REQ-1.6, and the total is now REQ-3.5.
