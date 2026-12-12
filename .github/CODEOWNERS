@@ -1,0 +1,9 @@
+# The repo owner reviews changes to the tooling config, CI, agent setup and
+# the rules agents follow. Paths start at the repo root.
+/biome.json            @ksycz
+/vitest.config.ts      @ksycz
+/playwright.config.ts  @ksycz
+/.github/              @ksycz
+/.claude/              @ksycz
+/CLAUDE.md             @ksycz
+/docs/test-strategy.md @ksycz
