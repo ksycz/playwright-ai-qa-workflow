@@ -10,34 +10,44 @@ import {
 } from './pricing';
 
 describe('pricing', () => {
-  it('reads ages', () => {
-    expect(parseAge(' 30 ')).toEqual({ age: 30 });
-    expect(parseAge('0')).toEqual({ age: 0 });
-    expect(parseAge('120')).toEqual({ age: 120 });
+  it.each([
+    [' 30 ', 30],
+    ['0', 0],
+    ['120', 120],
+  ])('[REQ-1.2] reads %j as age %i', (raw, age) => {
+    expect(parseAge(raw)).toEqual({ age });
+  });
+
+  it('[REQ-1.6] asks for an age when the field is empty', () => {
     expect(parseAge('')).toEqual({ error: 'Enter an age' });
-    for (const bad of ['7.5', '-1', 'abc', '121'])
-      expect(parseAge(bad)).toEqual({ error: 'Age must be a whole number from 0 to 120' });
   });
 
-  it('allows at most 10 tickets', () => {
-    expect(addVisitor(Array(9).fill(30), 40)).toEqual({ ages: [...Array(9).fill(30), 40] });
-    expect(addVisitor(Array(10).fill(30), 40)).toEqual({
-      error: 'An order can have at most 10 tickets',
-    });
+  it.each(['7.5', '-1', 'abc', '121'])('[REQ-1.2][REQ-1.6] rejects %j', (raw) => {
+    expect(parseAge(raw)).toEqual({ error: 'Age must be a whole number from 0 to 120' });
   });
 
-  it('puts each age in its category', () => {
-    const cases: [number, Category][] = [
-      [0, 'free'],
-      [5, 'free'],
-      [6, 'child'],
-      [17, 'child'],
-      [18, 'adult'],
-      [64, 'adult'],
-      [65, 'senior'],
-      [120, 'senior'],
-    ];
-    for (const [age, cat] of cases) expect(categoryFor(age)).toBe(cat);
+  it.each([
+    { tickets: 9, outcome: 'adds the visitor', expected: { ages: [...Array(9).fill(30), 40] } },
+    {
+      tickets: 10,
+      outcome: 'refuses the visitor',
+      expected: { error: 'An order can have at most 10 tickets' },
+    },
+  ])('[REQ-1.3] at $tickets tickets, $outcome', ({ tickets, expected }) => {
+    expect(addVisitor(Array(tickets).fill(30), 40)).toEqual(expected);
+  });
+
+  it.each<[string, number, Category]>([
+    ['REQ-2.2', 0, 'free'],
+    ['REQ-2.2', 5, 'free'],
+    ['REQ-2.3', 6, 'child'],
+    ['REQ-2.3', 17, 'child'],
+    ['REQ-2.1', 18, 'adult'],
+    ['REQ-2.1', 64, 'adult'],
+    ['REQ-2.4', 65, 'senior'],
+    ['REQ-2.4', 120, 'senior'],
+  ])('[%s] puts age %i in category %s', (_req, age, category) => {
+    expect(categoryFor(age)).toBe(category);
   });
 
   it('prices single tickets', () => {
