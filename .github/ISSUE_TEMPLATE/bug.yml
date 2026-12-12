@@ -2,8 +2,8 @@
 # There is no priority field on purpose: priority is set at triage, not by the reporter.
 name: Bug report
 description: Report a defect in the ticket price calculator. Severity is proposed here and confirmed at triage.
-title: 'Bug: '
-labels: ['bug', 'needs-triage']
+title: "Bug: "
+labels: ["bug", "needs-triage"]
 body:
   - type: markdown
     attributes:
