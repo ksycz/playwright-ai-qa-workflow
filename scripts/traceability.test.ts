@@ -28,6 +28,39 @@ test("[REQ-3.4] 'Free' only as a label", async () => {});
     ]);
   });
 
+  it('counts a table title once per row, with the ids in the title and in each row', () => {
+    const source = `it.each<[string, number]>([
+  [' 3, ]', 3],
+  ['(x', 4],
+])('[REQ-1.2] reads %j', () => {});
+test.each([1, 2, 3,])("[REQ-3.1] formats %i", () => {});
+it.each([
+  { req: 'REQ-2.2', age: 0 },
+  { req: 'REQ-2.3', age: 6 },
+])('[$req] puts age $age in its category', () => {});
+it.each(['a'])('no id here', () => {});`;
+    const ids = parseTests('app/src/a.test.ts', source).map((t) => t.ids);
+    expect(ids).toEqual([
+      ['REQ-1.2'],
+      ['REQ-1.2'],
+      ['REQ-3.1'],
+      ['REQ-3.1'],
+      ['REQ-3.1'],
+      ['REQ-2.2'],
+      ['REQ-2.3'],
+    ]);
+  });
+
+  it('flags an unknown id in a table title or a table row', () => {
+    const source = `it.each([1, 2])('[REQ-9.9] x %i', () => {});
+it.each([{ req: 'REQ-8.8' }])('[$req] y', () => {});`;
+    const report = buildReport([{ id: 'REQ-1.1', text: 'a.' }], {
+      browser: [],
+      unit: parseTests('app/src/a.test.ts', source),
+    });
+    expect(report.unknownIds).toEqual(['REQ-8.8', 'REQ-9.9']);
+  });
+
   it('names gaps, unit-only coverage and unknown ids', () => {
     const report = buildReport(
       [

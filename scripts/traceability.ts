@@ -25,9 +25,62 @@ export function parseRequirements(markdown: string): Requirement[] {
   }));
 }
 
+// A table test: `it.each([...])('title', ...)` or `test.each<T>([...])(...)`.
+const TABLE_START = /\b(?:test|it)\.each(?:<[^>]*>)?\(\s*\[/g;
+const TABLE_TITLE = /^\s*,?\s*\)\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/;
+// A row's own id, for titles that start with `[$req]`: `{ req: 'REQ-2.2', ... }`.
+const ROW_ID = /\breq:\s*['"`](REQ-\d+\.\d+)['"`]/;
+
+const idsIn = (title: string) => [...title.matchAll(TITLE_ID)].map(([, id]) => id);
+
+// Splits an array literal into its top-level rows. `start` is the index just
+// after the opening `[`. Returns the rows and the index of the closing `]`.
+function tableRows(source: string, start: number): { rows: string[]; end: number } {
+  const rows: string[] = [];
+  let depth = 0;
+  let quote = '';
+  let rowStart = start;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = '';
+    } else if (ch === "'" || ch === '"' || ch === '`') quote = ch;
+    else if ('[{('.includes(ch)) depth++;
+    else if (depth > 0) {
+      if (']})'.includes(ch)) depth--;
+    } else if (ch === ',' || ch === ']') {
+      const row = source.slice(rowStart, i).trim();
+      if (row) rows.push(row);
+      rowStart = i + 1;
+      if (ch === ']') return { rows, end: i };
+    }
+  }
+  return { rows, end: source.length };
+}
+
+// One test case per row, so a table counts as many tests as it has rows.
+function parseTables(file: string, source: string): { at: number; test: TestCase }[] {
+  return [...source.matchAll(TABLE_START)].flatMap((match) => {
+    const { rows, end } = tableRows(source, match.index + match[0].length);
+    const title = TABLE_TITLE.exec(source.slice(end + 1))?.[2];
+    if (title === undefined) return [];
+    return rows.map((row) => {
+      const rowId = title.includes('[$req]') ? ROW_ID.exec(row)?.[1] : undefined;
+      const ids = rowId ? [rowId, ...idsIn(title)] : idsIn(title);
+      return { at: match.index, test: { file, title, ids } };
+    });
+  });
+}
+
 export function parseTests(file: string, source: string): TestCase[] {
-  return [...source.matchAll(TEST_TITLE)]
-    .map(([, , title]) => ({ file, title, ids: [...title.matchAll(TITLE_ID)].map(([, id]) => id) }))
+  const plain = [...source.matchAll(TEST_TITLE)].map((match) => ({
+    at: match.index,
+    test: { file, title: match[2], ids: idsIn(match[2]) },
+  }));
+  return [...plain, ...parseTables(file, source)]
+    .sort((a, b) => a.at - b.at)
+    .map(({ test }) => test)
     .filter((test) => test.ids.length > 0);
 }
 

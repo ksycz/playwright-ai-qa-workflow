@@ -10,49 +10,74 @@ import {
 } from './pricing';
 
 describe('pricing', () => {
-  it('reads ages', () => {
-    expect(parseAge(' 30 ')).toEqual({ age: 30 });
-    expect(parseAge('0')).toEqual({ age: 0 });
-    expect(parseAge('120')).toEqual({ age: 120 });
+  it.each([
+    [' 30 ', 30],
+    ['0', 0],
+    ['120', 120],
+  ])('[REQ-1.2] reads %j as age %i', (raw, age) => {
+    expect(parseAge(raw)).toEqual({ age });
+  });
+
+  it('[REQ-1.6] asks for an age when the field is empty', () => {
     expect(parseAge('')).toEqual({ error: 'Enter an age' });
-    for (const bad of ['7.5', '-1', 'abc', '121'])
-      expect(parseAge(bad)).toEqual({ error: 'Age must be a whole number from 0 to 120' });
   });
 
-  it('allows at most 10 tickets', () => {
-    expect(addVisitor(Array(9).fill(30), 40)).toEqual({ ages: [...Array(9).fill(30), 40] });
-    expect(addVisitor(Array(10).fill(30), 40)).toEqual({
-      error: 'An order can have at most 10 tickets',
-    });
+  it.each(['7.5', '-1', 'abc', '121'])('[REQ-1.2][REQ-1.6] rejects %j', (raw) => {
+    expect(parseAge(raw)).toEqual({ error: 'Age must be a whole number from 0 to 120' });
   });
 
-  it('puts each age in its category', () => {
-    const cases: [number, Category][] = [
-      [0, 'free'],
-      [5, 'free'],
-      [6, 'child'],
-      [17, 'child'],
-      [18, 'adult'],
-      [64, 'adult'],
-      [65, 'senior'],
-      [120, 'senior'],
-    ];
-    for (const [age, cat] of cases) expect(categoryFor(age)).toBe(cat);
+  it.each([
+    { tickets: 9, outcome: 'adds the visitor', expected: { ages: [...Array(9).fill(30), 40] } },
+    {
+      tickets: 10,
+      outcome: 'refuses the visitor',
+      expected: { error: 'An order can have at most 10 tickets' },
+    },
+  ])('[REQ-1.3] at $tickets tickets, $outcome', ({ tickets, expected }) => {
+    expect(addVisitor(Array(tickets).fill(30), 40)).toEqual(expected);
   });
 
-  it('prices single tickets', () => {
-    expect(ticketCents(30, 1)).toBe(1890);
-    expect(ticketCents(5, 1)).toBe(0);
-    expect(ticketCents(6, 1)).toBe(945);
-    expect(ticketCents(65, 1)).toBe(1323);
+  it.each<{ req: string; age: number; category: Category }>([
+    { req: 'REQ-2.2', age: 0, category: 'free' },
+    { req: 'REQ-2.2', age: 5, category: 'free' },
+    { req: 'REQ-2.3', age: 6, category: 'child' },
+    { req: 'REQ-2.3', age: 17, category: 'child' },
+    { req: 'REQ-2.1', age: 18, category: 'adult' },
+    { req: 'REQ-2.1', age: 64, category: 'adult' },
+    { req: 'REQ-2.4', age: 65, category: 'senior' },
+    { req: 'REQ-2.4', age: 120, category: 'senior' },
+  ])('[$req] puts age $age in category $category', ({ age, category }) => {
+    expect(categoryFor(age)).toBe(category);
   });
 
-  it('applies the group discount from 8 tickets, rounding half up', () => {
-    expect(ticketCents(30, 7)).toBe(1890);
-    expect(ticketCents(30, 8)).toBe(1701);
-    expect(ticketCents(6, 8)).toBe(851);
-    expect(ticketCents(65, 8)).toBe(1191);
+  it.each([
+    { req: 'REQ-2.1', age: 30, cents: 1890 },
+    { req: 'REQ-2.2', age: 5, cents: 0 },
+    { req: 'REQ-2.3', age: 6, cents: 945 },
+    { req: 'REQ-2.4', age: 65, cents: 1323 },
+  ])('[$req] prices a single ticket for age $age at $cents cents', ({ age, cents }) => {
+    expect(ticketCents(age, 1)).toBe(cents);
   });
+
+  it.each([
+    { tickets: 7, cents: 1890 },
+    { tickets: 8, cents: 1701 },
+  ])(
+    '[REQ-2.5] prices an adult at $cents cents in an order of $tickets tickets',
+    ({ tickets, cents }) => {
+      expect(ticketCents(30, tickets)).toBe(cents);
+    },
+  );
+
+  it.each([
+    { age: 6, cents: 851 },
+    { age: 65, cents: 1191 },
+  ])(
+    '[REQ-2.5][REQ-3.1] rounds the group price for age $age half up to $cents cents',
+    ({ age, cents }) => {
+      expect(ticketCents(age, 8)).toBe(cents);
+    },
+  );
 
   it('quotes an order', () => {
     expect(quote([])).toEqual({ lines: [], totalCents: 0, groupDiscount: false });
@@ -62,9 +87,11 @@ describe('pricing', () => {
     expect(quote([3]).totalCents).toBe(0);
   });
 
-  it('formats euros', () => {
-    expect(formatEuro(851)).toBe('€8.51');
-    expect(formatEuro(0)).toBe('€0.00');
+  it.each([
+    [851, '€8.51'],
+    [0, '€0.00'],
+  ])('[REQ-3.1] formats %i cents as %s', (cents, text) => {
+    expect(formatEuro(cents)).toBe(text);
   });
 });
 
@@ -93,10 +120,12 @@ describe('requirements: age input (REQ-1.2, REQ-1.6)', () => {
     expect(parseAge('   ')).toEqual({ error: 'Enter an age' });
   });
 
-  it('[REQ-1.2][REQ-1.6] rejects anything that is not only digits', () => {
-    for (const bad of ['5.0', '+5', '-5', '1e1', '12a', '3 0', 'abc', '1000'])
+  it.each(['5.0', '+5', '-5', '1e1', '12a', '3 0', 'abc', '1000'])(
+    '[REQ-1.2][REQ-1.6] rejects %j, which is not only digits',
+    (bad) => {
       expect(parseAge(bad)).toEqual(invalid);
-  });
+    },
+  );
 
   it('[REQ-1.2][REQ-1.6] accepts the values next to the edges 0 and 120', () => {
     expect(parseAge('1')).toEqual({ age: 1 });
