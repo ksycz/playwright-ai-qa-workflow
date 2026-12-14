@@ -66,9 +66,9 @@ severity. The same holds for a bug a person files from an agent's analysis.
 - **In the browser:** open a new issue and pick "Bug report". The form adds
   the `bug` and `needs-triage` labels.
 - **By an agent, with `gh issue create` or the API:** the form is not used, so
-  the agent must write the same headings in the same order (Summary, Steps to
-  reproduce, Expected result, Actual result, Environment and version, Evidence,
-  Proposed severity, Filed by), set "Filed by" to "AI agent", and add both
+  the agent must write the same headings in the same order (Summary,
+  Requirement, Steps to reproduce, Expected result, Actual result, How often,
+  Environment and version, Evidence, Proposed severity, Filed by), set "Filed by" to "AI agent", and add both
   labels with `--label bug --label needs-triage`.
 
 ## Triage

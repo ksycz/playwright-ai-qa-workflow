@@ -13,8 +13,16 @@ body:
     id: summary
     attributes:
       label: Summary
-      description: What is wrong, in one or two sentences, and the requirement it breaks (REQ id).
-      placeholder: An order of exactly 8 tickets gets no group discount (REQ-2.5).
+      description: What is wrong, in one or two sentences.
+      placeholder: An order of exactly 8 tickets gets no group discount.
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement
+      description: The id of the requirement this breaks, from requirements/, or "none" if no requirement covers it.
+      placeholder: REQ-2.5
     validations:
       required: true
   - type: textarea
@@ -40,6 +48,17 @@ body:
     attributes:
       label: Actual result
       description: What happens instead, with exact prices, messages and total.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often
+      description: How often the steps above show the bug.
+      options:
+        - Every time
+        - Sometimes (say how often in the steps)
+        - Once, could not reproduce
     validations:
       required: true
   - type: textarea
